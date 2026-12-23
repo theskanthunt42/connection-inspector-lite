@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Connection Inspector Lite</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230369a1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='13' fill='%23ffffff'%3ECL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <h1 class="brand-title">Connection Inspector Lite</h1>
+      <span class="brand-tag">ES3 / Legacy &amp; Embedded Edition</span>
+      <span id="status-badge" class="b b-info">Loading...</span>
+    </div>
+    <div class="controls">
+      <label><input type="checkbox" id="chk-local">Local-Only</label>
+      <button type="button" class="btn btn-primary" id="btn-refresh">Refresh</button>
+      <button type="button" class="btn" id="btn-theme">Dark Mode</button>
+      <span class="dim" id="clock-text"></span>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="#sec-summary">Summary</a>
+    <a href="#sec-network">Network &amp; IP</a>
+    <a href="#sec-proxy">Proxy &amp; Tor</a>
+    <a href="#sec-browser">Browser &amp; Legacy</a>
+    <a href="#sec-compat">Capabilities</a>
+    <a href="#sec-hardware">Hardware &amp; Storage</a>
+    <a href="#sec-input">Input &amp; Bench</a>
+    <a href="#sec-export">Text Report</a>
+  </div>
+</div>
+
+<div class="container">
+  <noscript>
+    <div class="card">
+      <h2 class="card-h">JavaScript is Disabled</h2>
+      <p>Your browser has JavaScript disabled or unsupported. You can still inspect your exit IP, TLS version, and geolocation directly via these plain-text / JSON endpoints:</p>
+      <ul>
+        <li><a href="https://api.ip.sb/ip">api.ip.sb/ip</a> (plain-text IP)</li>
+        <li><a href="https://api.ip.sb/geoip">api.ip.sb/geoip</a> (GeoIP JSON)</li>
+        <li><a href="https://www.cloudflare.com/cdn-cgi/trace">cloudflare.com/cdn-cgi/trace</a> (IP, POP, TLS &amp; HTTP version, WARP)</li>
+        <li><a href="https://api.ipquery.io/?format=json">api.ipquery.io/?format=json</a> (IP, Proxy/VPN/Tor risk JSON)</li>
+      </ul>
+    </div>
+  </noscript>
+
+  <div class="sec" id="sec-summary">
+    <h2 class="sec-title">Summary</h2>
+    <div id="body-summary"><div class="card">Initializing diagnostics...</div></div>
+  </div>
+
+  <div class="sec" id="sec-network">
+    <h2 class="sec-title">Network &amp; IP Providers</h2>
+    <div id="body-network"><div class="card">Waiting for network check...</div></div>
+  </div>
+
+  <div class="sec" id="sec-proxy">
+    <h2 class="sec-title">Proxy, VPN &amp; Tor Detection</h2>
+    <div id="body-proxy"><div class="card">Waiting for IP results...</div></div>
+  </div>
+
+  <div class="sec" id="sec-browser">
+    <h2 class="sec-title">Browser, Identity &amp; Legacy Runtime</h2>
+    <div id="body-browser"><div class="card">Inspecting browser...</div></div>
+  </div>
+
+  <div class="sec" id="sec-compat">
+    <h2 class="sec-title">Compatibility &amp; Feature Matrix</h2>
+    <div id="body-compat"><div class="card">Probing capabilities...</div></div>
+  </div>
+
+  <div class="sec" id="sec-hardware">
+    <h2 class="sec-title">Hardware, Screen, Battery &amp; Storage</h2>
+    <div id="body-hardware"><div class="card">Reading device properties...</div></div>
+  </div>
+
+  <div class="sec" id="sec-input">
+    <h2 class="sec-title">Input Diagnostics &amp; CPU Mini-Benchmark</h2>
+    <div class="card">
+      <h3 class="card-h">Key / Touch / Pointer Tester</h3>
+      <p class="dim" style="margin:0 0 6px 0;">Useful for checking handset QWERTY keyboards, D-pad keys, resistive touchscreens, or kiosk controls.</p>
+      <label for="key-input" class="dim"><strong>Focus &amp; press any key:</strong></label><br>
+      <input type="text" id="key-input" class="test-input" placeholder="Press keys here...">
+      <div id="touch-pad" class="test-pad">Tap, click, or drag inside this pad to inspect pointer / touch events</div>
+      <div id="input-out" class="out-box">No input event recorded yet.</div>
+    </div>
+    <div class="card">
+      <h3 class="card-h">Quick JS / CPU Mini-Benchmark</h3>
+      <p class="dim" style="margin:0 0 6px 0;">Runs a short ~200 ms integer/trig loop + light DOM update. Safe on older ARM handsets and low-RAM computers.</p>
+      <button type="button" class="btn btn-primary" id="btn-bench">Run Mini-Benchmark</button>
+      <div id="bench-out" class="out-box">Idle. Click "Run Mini-Benchmark" to measure JS speed.</div>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-export">
+    <h2 class="sec-title">Plain-Text &amp; JSON Report</h2>
+    <div class="card">
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-select-report">Select All</button>
+        <button type="button" class="btn" id="btn-copy-report">Copy Text</button>
+        <button type="button" class="btn" id="btn-dl-txt">Download .txt</button>
+        <button type="button" class="btn" id="btn-dl-json">Download .json</button>
+        <span id="export-msg" class="dim"></span>
+      </div>
+      <textarea id="txt-report" class="report-area" readonly>Generating report...</textarea>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Connection Inspector Lite &mdash; Zero dependencies, strict ES3 JavaScript, CSS 2.1-first.
+  Query flags: <span class="mono">?local=1</span> (no external requests), <span class="mono">?dark=1</span> (dark mode), <span class="mono">?tor=1</span> (auto-run Tor exit list).
+  Full modern edition: <a href="https://theskanthunt42.github.io/connection-inspector/">Connection Inspector</a>.
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
