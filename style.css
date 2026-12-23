@@ -120,6 +120,16 @@ a:hover {
   text-decoration: none;
 }
 
+.nav a.nav-ext {
+  color: #065f46;
+  background-color: #f0fdf4;
+  border-color: #86efac;
+}
+
+.nav a.nav-ext:hover {
+  background-color: #dcfce7;
+}
+
 /* Buttons */
 .btn {
   display: inline-block;
@@ -430,6 +440,8 @@ body.dark .controls label { color: #c9d1d9; }
 body.dark .nav { background-color: #12171e; border-bottom-color: #30363d; }
 body.dark .nav a { background-color: #161b22; border-color: #30363d; color: #79c0ff; }
 body.dark .nav a:hover { background-color: #1f2937; }
+body.dark .nav a.nav-ext { color: #7ee787; background-color: #12261e; border-color: #238636; }
+body.dark .nav a.nav-ext:hover { background-color: #193529; }
 body.dark .sec-title { color: #f0f6fc; border-bottom-color: #58a6ff; }
 body.dark .card { background-color: #161b22; border-color: #30363d; }
 body.dark .card-h { color: #f0f6fc; }

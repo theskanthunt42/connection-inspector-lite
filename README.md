@@ -6,7 +6,7 @@ An ultra-lightweight, zero-dependency, **strict ES3 JavaScript & CSS 2.1-first**
 
 - **Older Handsets & Handhelds**: Nokia N900 (MicroB / Maemo), Symbian S60, iOS 4–9, Android 2.3–5.x, BlackBerry, KaiOS, Kindle e-readers, PSP / PS Vita / Nintendo 3DS.
 - **Retro Computers & Embedded**: Internet Explorer 6–11, Firefox 3.6–52, TenFourFox (PowerPC), Safari 5–9, Opera Presto, QtWebKit, and lightweight kiosk browsers.
-- **Text / No-JS Browsers**: Useful `<noscript>` fallback with direct plain-text / JSON links (`api.ip.sb`, `cloudflare.com/cdn-cgi/trace`, `api.ipquery.io`).
+- **Text / No-JS Browsers**: Useful `<noscript>` fallback with direct plain-text / JSON links (`api.ip.sb`, `cloudflare.com/cdn-cgi/trace`, `api.ipquery.io`) and a direct link to [Connection Inspector TXT](https://theskanthunt42.github.io/connection-inspector-txt/).
 
 ## Features
 
@@ -33,6 +33,11 @@ python3 -m http.server 8766 --directory /Volumes/Random/Builds/connection-inspec
 
 Then open `http://127.0.0.1:8766/`.
 
-## Full Edition
+## Sibling Editions
 
-For modern desktop/mobile browsers with WebGPU, codec `MediaCapabilities`, Canvas/WebGL/Audio fingerprinting, and 66+ Web API checks, see [Connection Inspector](https://theskanthunt42.github.io/connection-inspector/).
+- **Connection Inspector TXT** (text-based browsers `links`/`links2`/`lynx`/`w3m`/`elinks`, zero-JS HTML, split frames, offline acid tests):
+  - Live: https://theskanthunt42.github.io/connection-inspector-txt/
+  - Repo: https://github.com/theskanthunt42/connection-inspector-txt
+- **Connection Inspector (Full)** (modern desktop/mobile browsers with WebGPU, codec `MediaCapabilities`, Canvas/WebGL/Audio fingerprinting, and 65+ Web API checks):
+  - Live: https://theskanthunt42.github.io/connection-inspector/
+  - Repo: https://github.com/theskanthunt42/connection-inspector
